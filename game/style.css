@@ -1,0 +1,250 @@
+/* Compound Chain — warm paper and ink. Big letters, one clear job per block. */
+
+:root {
+  --paper: #fdf3d8;
+  --paper-deep: #f6e3b4;
+  --ink: #2b1a08;
+  --ink-soft: #6b4a1f;
+  --orange: #e85d04;
+  --orange-deep: #c24a00;
+  --lime: #84cc16;
+  --red: #dc2626;
+  --card: #fffaf0;
+  --line: #d9a441;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  background-image: radial-gradient(#e8d5a3 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+#app { max-width: 880px; margin: 0 auto; padding: 8px 18px 20px; }
+
+.hidden { display: none !important; }
+
+.screen { text-align: center; }
+
+.kicker {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--orange);
+}
+
+h1 {
+  margin: 2px 0 6px;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 46px;
+  line-height: 0.95;
+  letter-spacing: 1px;
+  color: var(--ink);
+  text-shadow: 3px 3px 0 var(--line);
+}
+
+h2 {
+  margin: 10px 0 6px;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.tagline { font-size: 18px; margin: 4px 0 10px; color: var(--ink-soft); }
+
+/* ---- chain tiles ---- */
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 64px;
+  margin: 14px 0;
+  padding: 12px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--line);
+}
+
+.tile {
+  display: inline-flex;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 20px;
+  background: var(--paper-deep);
+}
+
+.tile b { padding: 6px 8px; font-weight: 800; }
+.half-first { background: var(--paper-deep); color: var(--ink-soft); }
+.half-second { background: var(--orange); color: #fff8e7; }
+.tile-last { outline: 3px solid var(--lime); }
+
+.link-arrow { font-size: 26px; font-weight: 900; color: var(--orange); }
+
+/* ---- how-to ---- */
+.howto-chain { margin: 6px 0 2px; }
+
+.rules {
+  text-align: left;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--line);
+  padding: 2px 22px 10px;
+  margin: 10px auto;
+  max-width: 640px;
+}
+
+.rules ol { margin: 4px 0; padding-left: 22px; font-size: 16px; line-height: 1.42; }
+.rules li { margin: 4px 0; }
+.controls { font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+.twist { font-size: 16px; line-height: 1.5; }
+kbd {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 5px;
+  padding: 1px 7px;
+  font-family: inherit;
+  font-weight: 700;
+}
+
+/* ---- buttons ---- */
+.big-btn {
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: #fff8e7;
+  background: var(--orange);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 11px 32px;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 var(--ink);
+  margin-top: 6px;
+}
+.big-btn:hover { background: var(--orange-deep); }
+.big-btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+
+.action-btn {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff8e7;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+.action-btn.hint { background: var(--paper-deep); color: var(--ink); }
+.action-btn:hover { filter: brightness(1.15); }
+
+/* ---- HUD ---- */
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 6px 0 4px;
+}
+.hud-box {
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  padding: 8px 4px 6px;
+  box-shadow: 3px 3px 0 var(--line);
+}
+.hud-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--ink-soft); }
+.hud-value { display: block; font-family: "Arial Black", Arial, sans-serif; font-size: 28px; line-height: 1.1; }
+.hud-value.low { color: var(--red); animation: pulse 1s infinite; }
+.hud-value.lives { color: var(--red); font-size: 24px; }
+@keyframes pulse { 50% { opacity: 0.45; } }
+
+.need { font-size: 21px; font-weight: 800; margin: 10px 0 0; }
+.options { font-size: 15px; color: var(--ink-soft); margin: 2px 0 0; }
+
+/* ---- feedback ---- */
+.feedback {
+  min-height: 30px;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 10px 0;
+}
+.feedback.good { color: #15803d; }
+.feedback.bad { color: var(--red); }
+.shake { animation: shake 0.4s; }
+@keyframes shake {
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+/* ---- input + keyboard ---- */
+.input-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 6px 0 12px;
+}
+#guess {
+  flex: 1;
+  max-width: 340px;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 10px;
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  background: #fffdf6;
+  color: var(--ink);
+}
+
+.keyboard { margin: 4px auto 0; max-width: 620px; }
+.key-row { display: flex; justify-content: center; gap: 5px; margin: 5px 0; }
+.key {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  min-width: 40px;
+  height: 46px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.key:hover { background: var(--paper-deep); }
+.key:active { transform: translate(2px, 2px); box-shadow: none; }
+.key-wide { min-width: 64px; }
+.key-enter { background: var(--orange); color: #fff8e7; }
+
+/* ---- end screen ---- */
+.end-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 18px auto;
+  max-width: 620px;
+}
+.stat {
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 14px 6px;
+  box-shadow: 4px 4px 0 var(--line);
+}
+.stat-value { display: block; font-family: "Arial Black", Arial, sans-serif; font-size: 42px; color: var(--orange); }
+.stat-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--ink-soft); }
+.end-chain { max-width: 720px; margin: 10px auto 18px; }
