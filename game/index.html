@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Chain — a chain-building word game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- ============ HOW TO PLAY ============ -->
+  <section id="screen-howto" class="screen">
+    <p class="kicker">A WORD GAME IN 90 SECONDS</p>
+    <h1>COMPOUND<br>CHAIN</h1>
+    <p class="tagline">Link compound words, half to half, and see how long your chain can grow.</p>
+
+    <div class="howto-chain">
+      <span class="tile"><b class="half-first">SUN</b><b class="half-second">FLOWER</b></span>
+      <span class="link-arrow">→</span>
+      <span class="tile"><b class="half-first">FLOWER</b><b class="half-second">BED</b></span>
+      <span class="link-arrow">→</span>
+      <span class="tile"><b class="half-first">BED</b><b class="half-second">ROOM</b></span>
+    </div>
+
+    <div class="rules">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><strong>Your chain starts with <span id="howto-starter">SUNFLOWER</span>.</strong> Every word after it must be a real compound word.</li>
+        <li><strong>Link halves:</strong> the next word must <em>start</em> with the half the last word <em>ended</em> with. SUN<b>FLOWER</b> → <b>FLOWER</b>BED → <b>BED</b>ROOM.</li>
+        <li><strong>Longer words and hot streaks score more.</strong> A wrong link costs one of your 3 lives.</li>
+        <li><strong>Beware dead ends:</strong> some words lead nowhere — nothing in the book follows them. Pick your links wisely.</li>
+        <li><strong>90 seconds on the clock.</strong> When time runs out, or your lives do, the chain is scored.</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> type on your keyboard and press Enter — or tap the on-screen letters. <kbd>H</kbd> hints a word (−5 pts). <kbd>R</kbd> plays again.</p>
+      <p class="twist"><strong>What makes it unusual:</strong> most word games ask you to find words. This one asks you to <em>chain</em> them — every word you play chooses the word you must play next.</p>
+    </div>
+
+    <button id="start-btn" class="big-btn" type="button">▶ START THE CHAIN</button>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">TIME</span><span id="timer" class="hud-value">1:30</span></div>
+      <div class="hud-box"><span class="hud-label">LIVES</span><span id="lives" class="hud-value lives">♥♥♥</span></div>
+      <div class="hud-box"><span class="hud-label">STREAK</span><span id="streak" class="hud-value"></span></div>
+    </header>
+
+    <p id="need" class="need">Next word must start with “FLOWER”</p>
+    <p id="options" class="options"></p>
+
+    <div id="chain" class="chain" aria-label="Your word chain"></div>
+
+    <p id="feedback" class="feedback">Type a compound word and press Enter.</p>
+
+    <div class="input-row">
+      <input id="guess" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="type a word…" aria-label="Your next word">
+      <button id="submit-btn" class="action-btn" type="button">LINK IT ⏎</button>
+      <button id="hint-btn" class="action-btn hint" type="button">HINT −5</button>
+    </div>
+
+    <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="screen-end" class="screen hidden">
+    <p class="kicker">CHAIN COMPLETE</p>
+    <h1 id="end-title">TIME'S UP!</h1>
+    <p id="end-note" class="tagline"></p>
+
+    <div class="end-stats">
+      <div class="stat"><span class="stat-value" id="end-score">0</span><span class="stat-label">SCORE</span></div>
+      <div class="stat"><span class="stat-value" id="end-length">0</span><span class="stat-label">WORDS IN CHAIN</span></div>
+      <div class="stat"><span class="stat-value" id="end-best">0</span><span class="stat-label">BEST CHAIN</span></div>
+    </div>
+
+    <h2>YOUR CHAIN</h2>
+    <div id="end-words" class="chain end-chain"></div>
+
+    <button id="again-btn" class="big-btn" type="button">↻ PLAY AGAIN</button>
+    <p class="controls">Press <kbd>R</kbd> to play again.</p>
+  </section>
+
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
